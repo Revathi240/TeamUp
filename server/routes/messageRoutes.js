@@ -3,7 +3,7 @@ import express from "express";
 import {
     getProjectMessages,
     sendProjectMessage
-} from "../controllers/MessageController.js";
+} from "../controllers/messageController.js";
 
 import protect from "../middleware/authMiddleware.js";
 
