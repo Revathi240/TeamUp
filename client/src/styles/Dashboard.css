@@ -1,0 +1,245 @@
+.dashboard-content {
+    width: min(100%, 1160px);
+    margin: 0 auto;
+    padding: 42px clamp(22px, 4vw, 48px) 56px;
+}
+
+.welcome-section {
+    margin-bottom: 27px;
+}
+
+.welcome-section .eyebrow,
+.hero-card .eyebrow {
+    margin-bottom: 9px;
+    color: var(--color-primary);
+}
+
+.welcome-section h1 {
+    margin-bottom: 9px;
+    font-size: clamp(27px, 3vw, 35px);
+    letter-spacing: -1.3px;
+}
+
+.welcome-section > p:last-child {
+    font-size: 14px;
+}
+
+/* Feature banner */
+
+.hero-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin: 30px 0 39px;
+    padding: 34px 38px;
+    background:
+        radial-gradient(circle at 88% 20%, rgba(255, 255, 255, 0.24), transparent 25%),
+        linear-gradient(112deg, #242642 0%, #39366f 58%, #6258c9 100%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 18px;
+    box-shadow: 0 15px 35px rgba(50, 46, 112, 0.16);
+}
+
+.hero-card::after {
+    position: absolute;
+    z-index: -1;
+    top: -95px;
+    right: -40px;
+    width: 280px;
+    height: 280px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 50%;
+    box-shadow: 0 0 0 35px rgba(255, 255, 255, 0.035),
+        0 0 0 70px rgba(255, 255, 255, 0.025);
+    content: "";
+}
+
+.hero-card > div {
+    max-width: 560px;
+}
+
+.hero-card .eyebrow,
+.hero-card h2,
+.hero-card p {
+    color: #fff;
+}
+
+.hero-card .eyebrow {
+    opacity: 0.75;
+}
+
+.hero-card h2 {
+    margin: 8px 0 10px;
+    font-size: 25px;
+    letter-spacing: -0.7px;
+}
+
+.hero-card p:last-of-type {
+    max-width: 490px;
+    margin-bottom: 21px;
+    color: #d9d8ef;
+    font-size: 13px;
+}
+
+.hero-card .primary-button {
+    color: #302b68;
+    background: #fff;
+    border-radius: 9px;
+    font-weight: 700;
+}
+
+.hero-card .primary-button:hover {
+    background: #f0efff;
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.15);
+}
+
+/* Quick access */
+
+.section-heading {
+    margin-bottom: 18px;
+}
+
+.section-heading h2 {
+    margin-bottom: 5px;
+    font-size: 19px;
+}
+
+.section-heading p {
+    font-size: 13px;
+}
+
+.quick-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.quick-card {
+    min-height: 150px;
+    padding: 22px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    box-shadow: var(--shadow-card);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.quick-card:hover {
+    transform: translateY(-3px);
+    border-color: #c9c5ff;
+    box-shadow: var(--shadow-hover);
+}
+
+.quick-symbol {
+    display: inline-grid;
+    width: 38px;
+    height: 38px;
+    margin-bottom: 15px;
+    place-items: center;
+    color: var(--color-primary);
+    background: var(--color-primary-soft);
+    border-radius: 11px;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.quick-card h3 {
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+.quick-card p {
+    font-size: 12px;
+}
+
+.workspace-loading {
+    display: grid;
+    min-height: 100vh;
+    place-items: center;
+    color: var(--color-muted);
+    font-size: 14px;
+}
+
+/* Responsive workspace */
+
+@media (max-width: 900px) {
+    .sidebar {
+        flex-basis: 225px;
+        width: 225px;
+    }
+
+    .dashboard-content {
+        padding-right: 25px;
+        padding-left: 25px;
+    }
+}
+
+@media (max-width: 700px) {
+    .workspace {
+        display: block;
+    }
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 16px;
+    }
+
+    .brand {
+        margin: 0 5px 18px;
+    }
+
+    .sidebar-label {
+        margin-bottom: 8px;
+    }
+
+    .sidebar-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px;
+    }
+
+    .nav-link {
+        min-height: 40px;
+        padding: 8px 9px;
+        font-size: 12px;
+    }
+
+    .sidebar-bottom {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        margin-top: 12px;
+        padding-top: 10px;
+    }
+
+    .topbar {
+        position: static;
+        height: 58px;
+        padding: 0 18px;
+    }
+
+    .dashboard-content {
+        padding: 27px 18px 40px;
+    }
+
+    .hero-card {
+        padding: 26px 22px;
+    }
+}
+
+@media (max-width: 460px) {
+    .quick-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-card h2 {
+        font-size: 22px;
+    }
+
+    .sidebar-nav {
+        grid-template-columns: 1fr 1fr;
+    }
+}

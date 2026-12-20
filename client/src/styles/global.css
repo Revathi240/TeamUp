@@ -1,0 +1,215 @@
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
+
+:root {
+    font-family: "DM Sans", sans-serif;
+    color: #202334;
+    background: #f5f6fa;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+
+    --color-primary: #6258e8;
+    --color-primary-dark: #5146d6;
+    --color-primary-soft: #efeeff;
+    --color-text: #202334;
+    --color-muted: #777d91;
+    --color-border: #e8e9f0;
+    --color-surface: #ffffff;
+    --color-background: #f5f6fa;
+    --color-success: #16865b;
+    --color-danger: #d84c5b;
+    --color-warning: #b7791f;
+
+    --shadow-card: 0 8px 30px rgba(29, 35, 68, 0.045);
+    --shadow-hover: 0 14px 34px rgba(29, 35, 68, 0.09);
+    --radius-card: 16px;
+    --radius-control: 10px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    min-width: 320px;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    background: var(--color-background);
+    color: var(--color-text);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    border: 0;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease,
+        box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--color-primary-dark);
+}
+
+h1,
+h2,
+h3,
+h4 {
+    color: var(--color-text);
+    font-family: "Manrope", sans-serif;
+    font-weight: 750;
+    line-height: 1.25;
+}
+
+h1 {
+    font-size: clamp(25px, 3vw, 32px);
+    letter-spacing: -1.1px;
+}
+
+h2 {
+    font-size: 21px;
+    letter-spacing: -0.5px;
+}
+
+h3 {
+    font-size: 16px;
+}
+
+p {
+    color: var(--color-muted);
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 13px;
+    color: var(--color-text);
+    background: #fff;
+    border: 1px solid #dfe1eb;
+    border-radius: var(--radius-control);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #a0a4b3;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(98, 88, 232, 0.12);
+}
+
+label {
+    display: block;
+    margin: 13px 0 6px;
+    color: #42475a;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+button:not(.nav-link):not(.logout-button):not(.app-logout-button):not(.app-primary-button):not(.app-secondary-button):not(.project-tab):not(.primary-button) {
+    min-height: 40px;
+    padding: 9px 16px;
+    color: #fff;
+    background: var(--color-primary);
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+button:not(.nav-link):not(.logout-button):not(.app-logout-button):not(.app-primary-button):not(.app-secondary-button):not(.project-tab):not(.primary-button):hover:not(:disabled) {
+    background: var(--color-primary-dark);
+    box-shadow: 0 5px 14px rgba(98, 88, 232, 0.2);
+    transform: translateY(-1px);
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid rgba(98, 88, 232, 0.3);
+    outline-offset: 3px;
+}
+
+#root {
+    min-height: 100vh;
+}
+
+/* Shared page surface for pages that have not yet been migrated */
+
+#root > div:not(.workspace):not(.app-workspace) {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 42px 32px;
+}
+
+#root > div:not(.workspace):not(.app-workspace) > h1,
+#root > div:not(.workspace):not(.app-workspace) > h2 {
+    margin-bottom: 22px;
+}
+
+#root > div:not(.workspace):not(.app-workspace) > form {
+    max-width: 720px;
+    margin: 20px 0;
+    padding: 26px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+}
+
+#root > div:not(.workspace):not(.app-workspace) > form input,
+#root > div:not(.workspace):not(.app-workspace) > form textarea,
+#root > div:not(.workspace):not(.app-workspace) > form select {
+    margin: 7px 0 12px;
+}
+
+#root > div:not(.workspace):not(.app-workspace) > button {
+    margin: 8px 8px 8px 0;
+}
+
+@media (max-width: 640px) {
+    #root > div:not(.workspace):not(.app-workspace) {
+        padding: 26px 16px;
+    }
+
+    #root > div:not(.workspace):not(.app-workspace) > form {
+        padding: 18px;
+    }
+
+    h1 {
+        letter-spacing: -0.7px;
+    }
+}
