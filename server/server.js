@@ -13,18 +13,22 @@ dotenv.config();
 const app = express();
 
 // Middleware
-const allowedOrigins = (process.env.FRONTEND_URL || "http://localhost:5173")
-    .split(",").map(o => o.trim());
-app.use(cors({
-    origin: [
-        "http://localhost:5173",
-        "https://team-up-one-lyart.vercel.app"
-    ],
-    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"],
-    credentials: true
-}));
+const allowedOrigins = [
+    "http://localhost:5173",
+    "https://team-up-one-lyart.vercel.app"
+];
 
+app.use(cors({
+    origin: (origin, callback) => {
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error("Not allowed by CORS"));
+        }
+    },
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"]
+}));
 app.use(express.json());
 
 // Test API

@@ -1,14 +1,14 @@
 import axios from "axios";
 
 const API = axios.create({
-baseURL: import.meta.env.VITE_API_URL || "http://localhost:5000/api",
+    baseURL: import.meta.env.VITE_API_URL || "http://localhost:5000/api",
     headers: {
         "Content-Type": "application/json"
     }
 });
 
 API.interceptors.request.use(
-    (config) => {
+    config => {
         const token = localStorage.getItem("token");
 
         if (token) {
@@ -17,18 +17,22 @@ API.interceptors.request.use(
 
         return config;
     },
-    (error) => Promise.reject(error)
+    error => Promise.reject(error)
 );
 
 API.interceptors.response.use(
     response => response,
     error => {
-        if (error.response?.status === 401 &&
-            !window.location.pathname.startsWith("/login")) {
+        if (
+            error.response?.status === 401 &&
+            !window.location.pathname.startsWith("/login") &&
+            !window.location.pathname.startsWith("/register")
+        ) {
             localStorage.removeItem("token");
             localStorage.removeItem("user");
             window.location.href = "/login";
         }
+
         return Promise.reject(error);
     }
 );

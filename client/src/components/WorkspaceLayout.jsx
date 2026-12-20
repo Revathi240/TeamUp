@@ -82,7 +82,10 @@ function WorkspaceLayout({
                             <NavLink
                                 key={link.path}
                                 to={link.path}
-                                end={link.path === "/dashboard"}
+                                end={
+    link.path === "/dashboard" ||
+    link.path === "/projects"
+}
                                 className={({ isActive }) =>
                                     isActive
                                         ? "app-nav-link active"
