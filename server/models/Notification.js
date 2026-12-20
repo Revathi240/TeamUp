@@ -1,4 +1,3 @@
-
 import mongoose from "mongoose";
 
 const notificationSchema = new mongoose.Schema(
@@ -28,6 +27,7 @@ const notificationSchema = new mongoose.Schema(
             enum: [
                 "Request Accepted",
                 "Request Rejected",
+                "Team Message",
                 "General"
             ],
             default: "General"

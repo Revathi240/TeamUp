@@ -1,10 +1,11 @@
 import mongoose from "mongoose";
 import Project from "../models/Project.js";
 import Message from "../models/Message.js";
+import Notification from "../models/Notification.js";
 
 // Check whether the logged-in user belongs to this project
 const canAccessDiscussion = (project, userId) => {
-    const isOwner = String(project.owner) === String(userId);
+    const isOwner = String(project.owner?._id || project.owner) === String(userId);
 
     const isTeamMember = project.teamMembers.some(
         member => String(member?._id || member) === String(userId)
@@ -52,7 +53,7 @@ export const getProjectMessages = async (req, res) => {
     }
 };
 
-// Send a message to a project discussion
+// Send a message and notify other project members
 export const sendProjectMessage = async (req, res) => {
     try {
         const { projectId } = req.params;
@@ -90,6 +91,7 @@ export const sendProjectMessage = async (req, res) => {
             });
         }
 
+        // Save the message
         const message = await Message.create({
             project: projectId,
             sender: req.user.id,
@@ -98,6 +100,38 @@ export const sendProjectMessage = async (req, res) => {
 
         const populatedMessage = await Message.findById(message._id)
             .populate("sender", "name");
+
+        // Collect owner and accepted team members
+        const recipientIds = [
+            project.owner,
+            ...project.teamMembers
+        ]
+            .map(member => String(member?._id || member))
+            .filter(id => id !== String(req.user.id));
+
+        // Remove duplicate recipients
+        const uniqueRecipients = [...new Set(recipientIds)];
+
+        // Notify every other project member
+        if (uniqueRecipients.length > 0) {
+            try {
+                await Notification.insertMany(
+                    uniqueRecipients.map(recipientId => ({
+                        recipient: recipientId,
+                        sender: req.user.id,
+                        project: project._id,
+                        message: `New message in "${project.title}" from ${populatedMessage.sender?.name || "a team member"}`,
+                        type: "Team Message",
+                        isRead: false
+                    }))
+                );
+            } catch (notificationError) {
+                console.error(
+                    "Team message notification error:",
+                    notificationError
+                );
+            }
+        }
 
         return res.status(201).json({
             message: "Message sent successfully",
