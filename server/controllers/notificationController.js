@@ -1,4 +1,4 @@
-
+import mongoose from "mongoose";
 import Notification from "../models/Notification.js";
 
 export const getNotifications = async (req, res) => {

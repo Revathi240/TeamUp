@@ -20,7 +20,7 @@ function Notifications() {
         }
 
         try {
-            const response = await API.get("/projects/my-teams");
+            const response = await API.get("/notifications");
             setNotifications(response.data.notifications || []);
             setError("");
         } catch (err) {
