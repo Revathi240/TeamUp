@@ -15,7 +15,7 @@ const app = express();
 // Middleware
 const allowedOrigins = [
     "http://localhost:5173",
-    "https://team-up-one-lyart.vercel.app"
+    "https://teamup-navy-sigma.vercel.app",
 ];
 
 app.use(cors({
@@ -29,6 +29,7 @@ app.use(cors({
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"]
 }));
+
 app.use(express.json());
 
 // Test API
