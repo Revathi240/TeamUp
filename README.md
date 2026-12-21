@@ -328,6 +328,7 @@ No automated test suite is currently documented. Testing described here should b
 ##Screenshots
 
 Dashboard page
+
 <img width="941" height="413" alt="dashboard png" src="https://github.com/user-attachments/assets/560c6651-852a-48a2-9e78-bfc0faf5c000" />
 
 Profile page
