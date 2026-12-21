@@ -325,6 +325,12 @@ No automated test suite is currently documented. Testing described here should b
 
 ---
 
+## Demo Video
+
+Watch the TeamUp application demonstration:
+
+[View TeamUp Demo](https://drive.google.com/file/d/1K1lZ-uFsUS98iAQFiDLwRIZ3utaG1Gx5/view?usp=sharing)
+
 ## Code0 Development Experience
 
 The Code0 VS Code extension was used as a development assistant during the TeamUp project to understand the codebase, review the implementation, and plan testing activities.
