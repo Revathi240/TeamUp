@@ -2,7 +2,7 @@
 
 TeamUp is a MERN-stack web application that helps students discover projects, find teammates with complementary skills, send and manage join requests, and collaborate with accepted team members.
 
-**Live application:** https://team-up-one-lyart.vercel.app/  
+**Live application:** https://teamup-navy-sigma.vercel.app/
 **GitHub repository:** https://github.com/Revathi240/TeamUp
 
 > TeamUp was developed as a full-stack project demonstrating frontend development, REST API integration, authentication, database operations, and team collaboration workflows.
@@ -328,19 +328,15 @@ No automated test suite is currently documented. Testing described here should b
 ##Screenshots
 
 Dashboard page
-
 <img width="941" height="413" alt="dashboard png" src="https://github.com/user-attachments/assets/560c6651-852a-48a2-9e78-bfc0faf5c000" />
 
 Profile page
-
 <img width="953" height="404" alt="profile png" src="https://github.com/user-attachments/assets/bcd77da0-35b4-4e09-9604-23528e8228c3" />
 
 Projects page
-
 <img width="947" height="407" alt="projects png" src="https://github.com/user-attachments/assets/5be6e75c-4808-4cb3-9ab0-6efb54ad06e4" />
 
 Team- discussion page
-
 <img width="946" height="413" alt="team-discussion png" src="https://github.com/user-attachments/assets/85bf644b-531d-4217-9b52-0dcb769e9f44" />
 
 ## Demo Video
