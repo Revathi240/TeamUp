@@ -296,8 +296,8 @@ The project has been deployed using the following services:
 | Backend | Render |
 | Database | MongoDB Atlas |
 
-- **Frontend:** https://team-up-one-lyart.vercel.app/
-- **Backend:** Render deployment (the API base URL is configured through the Vercel `VITE_API_URL` environment variable).
+- **Frontend:** https://teamup-navy-sigma.vercel.app/
+- **Backend:** https://teamup-backend-cz22.onrender.com
 - **Database:** MongoDB Atlas.
 
 For production deployment, configure the backend environment variables in Render and set the frontend's `VITE_API_URL` to the deployed backend URL ending in `/api`. Ensure the backend CORS configuration allows the deployed frontend origin.
@@ -325,7 +325,7 @@ No automated test suite is currently documented. Testing described here should b
 
 ---
 
-##Screenshots
+## Screenshots
 
 Dashboard page
 <img width="941" height="413" alt="dashboard png" src="https://github.com/user-attachments/assets/560c6651-852a-48a2-9e78-bfc0faf5c000" />
@@ -347,17 +347,16 @@ Watch the TeamUp application demonstration:
 
 ## Code0 Development Experience
 
-The Code0 VS Code extension was used as a development assistant during the TeamUp project to understand the codebase, review the implementation, and plan testing activities.
+Code0, a VS Code extension, was used as a development assistant during the TeamUp project. It supported code understanding, implementation review, and preparation of testing activities.
 
-| Activity | How Code0 supported the work |
-|---|---|
-| Architecture review | Helped review the React frontend, Express backend, routes, controllers, models, authentication flow, and main application workflows. |
-| Backend review | Helped examine API structure, JWT-protected routes, MongoDB models, request handling, validation, and error-handling practices. |
-| Frontend review | Helped examine React pages, routing, API integration, loading and error states, collaboration pages, and responsive UI structure. |
-| End-to-end testing review | Helped prepare a manual testing checklist for authentication, profiles, projects, join requests, teams, notifications, discussion, authorization, and project deletion. |
+| Development Activity | How Code0 Was Used | Independent Verification and Outcome |
+|---|---|---|
+| Architecture understanding | Used Code0 to examine the MERN project structure, including React pages, Express routes, controllers, models, and authentication flow. | Reviewed the relevant source files and understood how frontend requests connect to backend APIs and MongoDB. |
+| Backend code review | Used Code0 to review API routes, controllers, JWT authentication, database models, and request-handling logic. | Inspected the backend implementation and tested relevant API workflows through the application. |
+| Frontend review | Used Code0 to examine React components, page navigation, API integration, and collaboration workflows. | Ran the frontend and checked the relevant pages and user interactions. |
+| Testing preparation | Used Code0 to help identify important manual test scenarios for authentication, projects, join requests, notifications, and team discussions. | Executed selected workflows manually and checked the application's actual behavior. |
 
-Code0 was used to support code understanding and testing preparation. Development decisions and application testing were carried out by the developer.
-
+Code0 was used as a development-support tool. The developer reviewed its suggestions, made development decisions, and independently tested the application. Code0 did not replace developer implementation or verification.
 ---
 
 ## Future Improvements
