@@ -25,6 +25,7 @@ const notificationSchema = new mongoose.Schema(
         type: {
             type: String,
             enum: [
+                "Request Received",
                 "Request Accepted",
                 "Request Rejected",
                 "Team Message",

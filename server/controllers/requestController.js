@@ -56,6 +56,20 @@ export const sendJoinRequest = async (req, res) => {
             applicant: req.user.id,
             message
         });
+        try {
+    await Notification.create({
+        recipient: project.owner,
+        sender: req.user.id,
+        project: project._id,
+        message: `A new join request has been received for ${project.title}.`,
+        type: "Request Received"
+    });
+} catch (notificationError) {
+    console.error(
+        "Join request notification creation failed:",
+        notificationError
+    );
+}
 
         res.status(201).json({
             message: "Join request submitted successfully",
